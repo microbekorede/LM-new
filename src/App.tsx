@@ -19,7 +19,8 @@ const SERVICE_OPTIONS = [
   { id: "audit", title: "Energy Audit & Site Survey", desc: "Comprehensive power load evaluation, voltage testing & sizing analysis.", image: IMAGES.audit, badge: "Recommended" },
   { id: "maintenance", title: "Inverter Maintenance & Upgrade", desc: "Battery bank upgrades, inverter servicing & panel cleaning.", image: IMAGES.inverter, badge: "Fast Response" },
   { id: "wiring", title: "House Wiring & Earthing", desc: "Electrical installation, surge protection & earthing systems.", image: IMAGES.wiring, badge: "Safety Focused" },
-  { id: "automation", title: "Power Automation & Changeover", desc: "Automatic changeover, smart power control, protection and reliable backup integration.", image: IMAGES.audit, badge: "Smart Power" }
+  { id: "automation", title: "Power Automation & Changeover", desc: "Automatic changeover, smart power control, protection and reliable backup integration.", image: IMAGES.audit, badge: "Smart Power" },
+  { id: "smart-home", title: "Smart Home Automation", desc: "Smart lighting, app-controlled switches, automated curtains, climate control, smart locks and connected home systems.", image: "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=80", badge: "Smart Living" }
 ];
 
 type BookingStatus = 'Pending' | 'Confirmed' | 'In Progress' | 'Completed';
@@ -75,8 +76,37 @@ function normalizeNigerianPhone(value: string): string | null {
   return null;
 }
 
+function SmartHomeDiagram() {
+  return (
+    <div className="h-full w-full min-h-[128px] bg-gradient-to-br from-[#111d31] to-[#080b12] flex items-center justify-center p-3" role="img" aria-label="Smart home automation diagram connecting a central hub to lighting, air conditioning, security and smart locks">
+      <svg viewBox="0 0 520 190" className="w-full h-full max-h-36" xmlns="http://www.w3.org/2000/svg">
+        <path d="M260 78 L88 36 M260 78 L432 36 M260 78 L88 154 M260 78 L432 154" stroke="#fbbf24" strokeWidth="2.5" strokeDasharray="6 5" fill="none" />
+        <rect x="204" y="48" width="112" height="62" rx="14" fill="#17263d" stroke="#fbbf24" strokeWidth="2"/>
+        <circle cx="260" cy="68" r="8" fill="#fbbf24"/>
+        <path d="M245 88 Q260 74 275 88 M250 94 Q260 85 270 94" stroke="#fbbf24" strokeWidth="2" fill="none" strokeLinecap="round"/>
+        <text x="260" y="103" textAnchor="middle" fill="#fff" fontSize="10" fontWeight="700">SMART HUB</text>
+        <g fill="#17263d" stroke="#64748b" strokeWidth="1.5">
+          <rect x="24" y="12" width="128" height="48" rx="10"/><rect x="368" y="12" width="128" height="48" rx="10"/>
+          <rect x="24" y="130" width="128" height="48" rx="10"/><rect x="368" y="130" width="128" height="48" rx="10"/>
+        </g>
+        <g fill="#fbbf24" fontSize="10" fontWeight="700" textAnchor="middle">
+          <text x="88" y="50">SMART LIGHTS</text><text x="432" y="50">CLIMATE CONTROL</text>
+          <text x="88" y="168">SECURITY CAMERAS</text><text x="432" y="168">SMART LOCKS</text>
+        </g>
+        <g stroke="#fbbf24" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M80 23 v12 m-7 -5 q7 -8 14 0 M73 31 q7 -5 14 0"/>
+          <path d="M420 24 h24 v13 h-24z M426 19 v5 M438 19 v5"/>
+          <path d="M80 141 l12 6 v12 l-12 6 -12 -6 v-12z M80 147 v12"/>
+          <path d="M422 142 h20 v24 h-20z M428 151 h8 M432 147 v4"/>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<'customer' | 'admin'>('customer');
+  const [customerPage, setCustomerPage] = useState<'home' | 'booking'>('home');
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
   const [adminPasswordInput, setAdminPasswordInput] = useState('');
   const [passwordError, setPasswordError] = useState('');
@@ -357,6 +387,19 @@ export default function App() {
     });
   }, [bookings, searchQuery, statusFilter]);
 
+  const openBookingPage = () => {
+    setActiveTab('customer');
+    setCustomerPage('booking');
+    setMobileMenuOpen(false);
+    setBookingStep(1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const returnToHomePage = () => {
+    setCustomerPage('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const scrollToSection = (id: string) => {
     setActiveTab('customer');
     setMobileMenuOpen(false);
@@ -397,7 +440,7 @@ export default function App() {
             <button onClick={() => scrollToSection('about')} className="hover:text-amber-400 transition">About</button>
             <button onClick={() => scrollToSection('why-us')} className="hover:text-amber-400 transition">Why Choose Us</button>
             <button onClick={() => scrollToSection('calculator')} className="hover:text-amber-400 transition">Solar Calculator</button>
-            <button onClick={() => scrollToSection('services')} className="hover:text-amber-400 transition">Services & Booking</button>
+            <button onClick={() => openBookingPage()} className="hover:text-amber-400 transition">Book a Service</button>
             <button onClick={() => scrollToSection('contact')} className="hover:text-amber-400 transition">Contact</button>
             <button onClick={() => scrollToSection('faq')} className="hover:text-amber-400 transition">FAQs</button>
           </nav>
@@ -447,7 +490,7 @@ export default function App() {
             <button onClick={() => scrollToSection('about')} className="text-left py-2 px-3 rounded hover:bg-slate-900 text-sm font-medium">About Us</button>
             <button onClick={() => scrollToSection('why-us')} className="text-left py-2 px-3 rounded hover:bg-slate-900 text-sm font-medium">Why Choose Us</button>
             <button onClick={() => scrollToSection('calculator')} className="text-left py-2 px-3 rounded hover:bg-slate-900 text-sm font-medium">Solar Calculator</button>
-            <button onClick={() => scrollToSection('services')} className="text-left py-2 px-3 rounded hover:bg-slate-900 text-sm font-medium">Book Site Survey</button>
+            <button onClick={() => openBookingPage()} className="text-left py-2 px-3 rounded hover:bg-slate-900 text-sm font-medium">Book a Service</button>
             <button onClick={() => scrollToSection('contact')} className="text-left py-2 px-3 rounded hover:bg-slate-900 text-sm font-medium">Contact Us</button>
             <div className="pt-2 border-t border-slate-800 flex justify-between gap-2">
               <button 
@@ -493,6 +536,311 @@ export default function App() {
       <main className="max-w-7xl mx-auto p-4 lg:p-8">
         
         {activeTab === 'customer' ? (
+          customerPage === 'booking' ? (
+            <div className="space-y-8">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <button type="button" onClick={returnToHomePage} className="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-amber-400 transition"><ArrowRight className="w-4 h-4 rotate-180" /> Back to website</button>
+                <span className="text-xs text-slate-500">LUMINA POWER SYSTEM • ONLINE SERVICE REQUEST</span>
+              </div>
+              <div className="rounded-3xl border border-amber-400/20 bg-gradient-to-br from-[#111a2b] via-[#0e1424] to-[#080b12] p-6 md:p-10 text-center">
+                <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-amber-400"><Zap className="w-3 h-3" /> Professional electrical solutions</span>
+                <h1 className="mt-4 text-3xl md:text-5xl font-black text-white">Book a Service</h1>
+                <p className="mx-auto mt-3 max-w-2xl text-sm md:text-base leading-relaxed text-slate-400">Choose the service you need. From solar and electrical installations to smart home automation, our team will review your request and contact you.</p>
+              </div>
+                          {/* CUSTOMER BOOKING PORTAL SECTION */}
+            <section id="booking-form" className="space-y-8">
+              <div className="text-center max-w-2xl mx-auto">
+                <span className="text-xs font-bold tracking-widest uppercase text-amber-400 px-3 py-1 rounded bg-amber-400/10 border border-amber-400/30">
+                  Online Booking System
+                </span>
+                <h2 className="text-3xl lg:text-4xl font-black text-white mt-3 mb-2">
+                  Book the Service You Need
+                </h2>
+                <p className="text-slate-400 text-sm">
+                  Choose a service, tell us about your property and preferred appointment, then submit your request.
+                </p>
+              </div>
+
+              {/* Progress Indicator */}
+              <div className="flex items-center justify-center mb-6">
+                <div className="flex items-center space-x-3">
+                  <div className={`flex items-center justify-center w-8 h-8 rounded-full font-bold text-sm ${bookingStep >= 1 ? 'bg-amber-400 text-black' : 'bg-slate-800 text-slate-500'}`}>1</div>
+                  <span className={`text-sm font-medium ${bookingStep >= 1 ? 'text-white' : 'text-slate-500'}`}>Service Details</span>
+                  <div className="w-8 md:w-12 h-0.5 bg-slate-800" />
+                  <div className={`flex items-center justify-center w-8 h-8 rounded-full font-bold text-sm ${bookingStep >= 2 ? 'bg-amber-400 text-black' : 'bg-slate-800 text-slate-500'}`}>2</div>
+                  <span className={`text-sm font-medium ${bookingStep >= 2 ? 'text-white' : 'text-slate-500'}`}>Contact & Location</span>
+                  <div className="w-8 md:w-12 h-0.5 bg-slate-800" />
+                  <div className={`flex items-center justify-center w-8 h-8 rounded-full font-bold text-sm ${bookingStep >= 3 ? 'bg-amber-400 text-black' : 'bg-slate-800 text-slate-500'}`}>3</div>
+                  <span className={`text-sm font-medium ${bookingStep >= 3 ? 'text-white' : 'text-slate-500'}`}>Confirmation</span>
+                </div>
+              </div>
+
+              {/* STEP 1: SERVICE SELECTION */}
+              {bookingStep === 1 && (
+                <div className="bg-[#0e1424] border border-slate-800 rounded-3xl p-6 lg:p-10 shadow-2xl max-w-4xl mx-auto">
+                  <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                    <Sun className="text-amber-400 w-5 h-5" /> Choose a Service
+                  </h3>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    {SERVICE_OPTIONS.map((srv) => (
+                      <button
+                        type="button"
+                        key={srv.id}
+                        aria-pressed={formData.serviceType === srv.title}
+                        onClick={() => setFormData(prev => ({ ...prev, serviceType: srv.title }))}
+                        className={`relative overflow-hidden rounded-2xl border text-left cursor-pointer transition-all duration-200 flex flex-col justify-between ${
+                          formData.serviceType === srv.title
+                            ? 'border-amber-400 bg-amber-400/10 shadow-lg ring-1 ring-amber-400'
+                            : 'border-slate-800 bg-slate-900/80 hover:border-slate-700'
+                        }`}
+                      >
+                        <div className="h-32 w-full relative overflow-hidden bg-slate-800">
+                          {srv.id === 'smart-home' ? <SmartHomeDiagram /> : <img src={srv.image} alt={srv.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />}
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#0e1424] via-transparent to-black/30" />
+                          <span className="absolute top-3 left-3 px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-black/70 text-amber-400 border border-amber-400/30">
+                            {srv.badge}
+                          </span>
+                          <div className={`absolute top-3 right-3 w-6 h-6 rounded-full border flex items-center justify-center ${
+                            formData.serviceType === srv.title ? 'border-amber-400 bg-amber-400' : 'border-white/50 bg-black/40'
+                          }`}>
+                            {formData.serviceType === srv.title && <Check className="w-4 h-4 text-black stroke-[3]" />}
+                          </div>
+                        </div>
+
+                        <div className="p-4">
+                          <h4 className="font-bold text-white text-base mb-1">{srv.title}</h4>
+                          <p className="text-xs text-slate-400">{srv.desc}</p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-300 mb-2">Property Type</label>
+                      <select
+                        value={formData.propertyType}
+                        onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
+                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
+                      >
+                        <option>Residential Duplex</option>
+                        <option>Residential Villa</option>
+                        <option>Commercial Office</option>
+                        <option>Healthcare Facility</option>
+                        <option>Hotel / Guest House</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-300 mb-2">Estimated Power Requirement / Load</label>
+                      <select
+                        value={formData.estimatedLoad}
+                        onChange={(e) => setFormData({ ...formData, estimatedLoad: e.target.value })}
+                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
+                      >
+                        <option>Basic (Lights, TV, Fans, Fridge - 2.5kVA - 3.5kVA)</option>
+                        <option>Medium (1-2 ACs, Fridge, TV, Lights - 5kVA - 7.5kVA)</option>
+                        <option>High (3+ ACs, Deep Freezers, Full House - 10kVA - 15kVA)</option>
+                        <option>Heavy Commercial / Industrial (20kVA+)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setBookingStep(2)}
+                      className="flex items-center space-x-2 bg-gradient-to-r from-amber-400 to-amber-500 text-black font-bold px-6 py-3.5 rounded-xl hover:brightness-110 transition shadow-lg shadow-amber-500/20"
+                    >
+                      <span>Next: Contact & Location</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* STEP 2: CONTACT & LOCATION FORM (EMAIL OPTIONAL) */}
+              {bookingStep === 2 && (
+                <form onSubmit={handleCustomerSubmit} className="bg-[#0e1424] border border-slate-800 rounded-3xl p-6 lg:p-10 shadow-2xl max-w-4xl mx-auto">
+                  <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                    <MapPin className="text-amber-400 w-5 h-5" /> Your Contact & Service Location
+                  </h3>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-300 mb-2">Full Name *</label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. Chief Emeka Okafor"
+                        value={formData.customerName}
+                        onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
+                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-300 mb-2">Phone Number *</label>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="08031234567"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
+                      />
+                    </div>
+
+                    <div>
+                      <div className="flex justify-between items-center mb-2">
+                        <label className="block text-xs font-semibold text-slate-300">Email Address</label>
+                        <span className="text-[10px] font-bold text-slate-400 bg-slate-800 px-2 py-0.5 rounded">Optional</span>
+                      </div>
+                      <input
+                        type="email"
+                        maxLength={254}
+                        autoComplete="email"
+                        placeholder="e.g. name@domain.com (Leave empty if none)"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-300 mb-2">Preferred Service Date *</label>
+                      <input
+                        type="date"
+                        required
+                        min={getTodayLocalDate()}
+                        value={formData.preferredDate}
+                        onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
+                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mb-6">
+                    <label className="block text-xs font-semibold text-slate-300 mb-2">Service Address in Abuja / Environs *</label>
+                    <input
+                      type="text"
+                      required
+                      maxLength={240}
+                      placeholder="Plot number, Street name, District (e.g. Maitama, Gwarinpa, Asokoro, Wuse)"
+                      value={formData.address}
+                      onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-300 mb-2">Preferred Time Window</label>
+                      <select
+                        value={formData.preferredTime}
+                        onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
+                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
+                      >
+                        <option>Morning (9:00 AM - 12:00 PM)</option>
+                        <option>Afternoon (1:00 PM - 4:00 PM)</option>
+                        <option>Evening (4:00 PM - 6:00 PM)</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-300 mb-2">Technical Equipment Notes (Optional)</label>
+                      <input
+                        type="text"
+                        maxLength={500}
+                        placeholder="e.g. Need lithium battery upgrade, south-facing roof"
+                        value={formData.notes}
+                        onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-4 border-t border-slate-800">
+                    <button
+                      type="button"
+                      onClick={() => setBookingStep(1)}
+                      className="px-5 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 text-sm font-medium"
+                    >
+                      Back
+                    </button>
+
+                    <button
+                      type="submit"
+                      disabled={bookingSubmitting}
+                      className="flex items-center space-x-2 bg-gradient-to-r from-amber-400 to-amber-500 text-black font-bold px-6 py-3.5 rounded-xl hover:brightness-110 transition shadow-lg shadow-amber-500/20 disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                      <CheckCircle2 className="w-5 h-5 text-black" />
+                      <span>{bookingSubmitting ? 'Submitting…' : 'Submit Service Booking'}</span>
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {/* STEP 3: CONFIRMATION DISPLAY */}
+              {bookingStep === 3 && lastSubmittedBooking && (
+                <div className="bg-[#0e1424] border border-amber-400/40 rounded-3xl p-6 lg:p-10 shadow-2xl text-center max-w-2xl mx-auto">
+                  <div className="w-16 h-16 bg-amber-400/20 border border-amber-400 rounded-full flex items-center justify-center mx-auto mb-4 text-amber-400">
+                    <CheckCircle2 className="w-10 h-10" />
+                  </div>
+
+                  <h3 className="text-2xl md:text-3xl font-black text-white mb-2">
+                    Booking Request Received
+                  </h3>
+                  <p className="text-slate-400 text-sm mb-6">
+                    Thank you, <strong className="text-white">{lastSubmittedBooking.customerName}</strong>. Your request has been received. Our team will review it and contact you to confirm the appointment. The requested date is not confirmed until we contact you.
+                  </p>
+
+                  <div className="inline-block bg-slate-900 border border-slate-700 px-6 py-3 rounded-xl mb-8">
+                    <span className="text-xs uppercase tracking-wider text-slate-400 block mb-1">Booking Reference ID</span>
+                    <span className="text-2xl font-black text-amber-400 tracking-widest">{lastSubmittedBooking.id}</span>
+                  </div>
+
+                  <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-6 text-left mb-8 space-y-3 text-sm">
+                    <div className="flex justify-between border-b border-slate-800 pb-2">
+                      <span className="text-slate-400">Selected Service:</span>
+                      <span className="font-semibold text-white">{lastSubmittedBooking.serviceType}</span>
+                    </div>
+                    <div className="flex justify-between border-b border-slate-800 pb-2">
+                      <span className="text-slate-400">Scheduled Date & Time:</span>
+                      <span className="font-semibold text-white">{lastSubmittedBooking.preferredDate} ({lastSubmittedBooking.preferredTime})</span>
+                    </div>
+                    <div className="flex justify-between border-b border-slate-800 pb-2">
+                      <span className="text-slate-400">Site Location:</span>
+                      <span className="font-semibold text-white text-right max-w-[240px]">{lastSubmittedBooking.address}</span>
+                    </div>
+                    <div className="flex justify-between border-b border-slate-800 pb-2">
+                      <span className="text-slate-400">Email Address:</span>
+                      <span className="font-semibold text-white">{lastSubmittedBooking.email || "Not Provided (Optional)"}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-400">Current Status:</span>
+                      <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                        <Clock className="w-3 h-3" />
+                        <span>{lastSubmittedBooking.status}</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button
+                      onClick={handleResetCustomerForm}
+                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-800 border border-slate-700 hover:bg-slate-700 text-white font-medium text-sm transition"
+                    >
+                      Submit Another Booking
+                    </button>
+
+                  </div>
+                </div>
+              )}
+            </section>
+            </div>
+          ) : (
           /* ========================================================= */
           /*                 CUSTOMER WEBSITE VIEW                     */
           /* ========================================================= */
@@ -519,10 +867,10 @@ export default function App() {
 
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
                     <button
-                      onClick={() => scrollToSection('services')}
+                      onClick={() => openBookingPage()}
                       className="flex items-center justify-center space-x-2 bg-gradient-to-r from-amber-400 to-amber-500 text-black font-extrabold px-6 py-3.5 rounded-xl hover:brightness-110 transition shadow-lg shadow-amber-500/20"
                     >
-                      <span>Book a Site Survey</span>
+                      <span>Book a Service</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
 
@@ -815,10 +1163,10 @@ export default function App() {
 
                   <p className="text-[11px] leading-relaxed text-slate-400">Indicative only: the estimate does not account for appliance starting surge, power factor, duty cycle, cable losses, phase balancing, battery chemistry or site conditions. Have a qualified installer verify the design.</p>
                   <button
-                    onClick={() => scrollToSection('services')}
+                    onClick={() => openBookingPage()}
                     className="w-full bg-gradient-to-r from-amber-400 to-amber-500 text-black font-bold py-3.5 rounded-xl hover:brightness-110 transition shadow-lg shadow-amber-500/20 flex items-center justify-center space-x-2"
                   >
-                    <span>Book Site Survey for this Sizing</span>
+                    <span>Book a Service for this Sizing</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -826,316 +1174,23 @@ export default function App() {
               </div>
             </section>
 
-            {/* CUSTOMER BOOKING PORTAL SECTION */}
-            <section id="services" className="space-y-8">
-              <div className="text-center max-w-2xl mx-auto">
-                <span className="text-xs font-bold tracking-widest uppercase text-amber-400 px-3 py-1 rounded bg-amber-400/10 border border-amber-400/30">
-                  Online Booking System
-                </span>
-                <h2 className="text-3xl lg:text-4xl font-black text-white mt-3 mb-2">
-                  Schedule Your Site Visit or Survey
-                </h2>
-                <p className="text-slate-400 text-sm">
-                  Select your service and submit your details. We will return a reference number when the booking is successfully saved.
-                </p>
-              </div>
-
-              {/* Progress Indicator */}
-              <div className="flex items-center justify-center mb-6">
-                <div className="flex items-center space-x-3">
-                  <div className={`flex items-center justify-center w-8 h-8 rounded-full font-bold text-sm ${bookingStep >= 1 ? 'bg-amber-400 text-black' : 'bg-slate-800 text-slate-500'}`}>1</div>
-                  <span className={`text-sm font-medium ${bookingStep >= 1 ? 'text-white' : 'text-slate-500'}`}>Service Details</span>
-                  <div className="w-8 md:w-12 h-0.5 bg-slate-800" />
-                  <div className={`flex items-center justify-center w-8 h-8 rounded-full font-bold text-sm ${bookingStep >= 2 ? 'bg-amber-400 text-black' : 'bg-slate-800 text-slate-500'}`}>2</div>
-                  <span className={`text-sm font-medium ${bookingStep >= 2 ? 'text-white' : 'text-slate-500'}`}>Contact & Location</span>
-                  <div className="w-8 md:w-12 h-0.5 bg-slate-800" />
-                  <div className={`flex items-center justify-center w-8 h-8 rounded-full font-bold text-sm ${bookingStep >= 3 ? 'bg-amber-400 text-black' : 'bg-slate-800 text-slate-500'}`}>3</div>
-                  <span className={`text-sm font-medium ${bookingStep >= 3 ? 'text-white' : 'text-slate-500'}`}>Confirmation</span>
-                </div>
-              </div>
-
-              {/* STEP 1: SERVICE SELECTION */}
-              {bookingStep === 1 && (
-                <div className="bg-[#0e1424] border border-slate-800 rounded-3xl p-6 lg:p-10 shadow-2xl max-w-4xl mx-auto">
-                  <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-                    <Sun className="text-amber-400 w-5 h-5" /> Select Electrical / Solar Service
-                  </h3>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-                    {SERVICE_OPTIONS.map((srv) => (
-                      <button
-                        type="button"
-                        key={srv.id}
-                        aria-pressed={formData.serviceType === srv.title}
-                        onClick={() => setFormData(prev => ({ ...prev, serviceType: srv.title }))}
-                        className={`relative overflow-hidden rounded-2xl border text-left cursor-pointer transition-all duration-200 flex flex-col justify-between ${
-                          formData.serviceType === srv.title
-                            ? 'border-amber-400 bg-amber-400/10 shadow-lg ring-1 ring-amber-400'
-                            : 'border-slate-800 bg-slate-900/80 hover:border-slate-700'
-                        }`}
-                      >
-                        <div className="h-32 w-full relative overflow-hidden bg-slate-800">
-                          <img src={srv.image} alt={srv.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#0e1424] via-transparent to-black/30" />
-                          <span className="absolute top-3 left-3 px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-black/70 text-amber-400 border border-amber-400/30">
-                            {srv.badge}
-                          </span>
-                          <div className={`absolute top-3 right-3 w-6 h-6 rounded-full border flex items-center justify-center ${
-                            formData.serviceType === srv.title ? 'border-amber-400 bg-amber-400' : 'border-white/50 bg-black/40'
-                          }`}>
-                            {formData.serviceType === srv.title && <Check className="w-4 h-4 text-black stroke-[3]" />}
-                          </div>
-                        </div>
-
-                        <div className="p-4">
-                          <h4 className="font-bold text-white text-base mb-1">{srv.title}</h4>
-                          <p className="text-xs text-slate-400">{srv.desc}</p>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-2">Property Type</label>
-                      <select
-                        value={formData.propertyType}
-                        onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
-                      >
-                        <option>Residential Duplex</option>
-                        <option>Residential Villa</option>
-                        <option>Commercial Office</option>
-                        <option>Healthcare Facility</option>
-                        <option>Hotel / Guest House</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-2">Estimated Power Requirement / Load</label>
-                      <select
-                        value={formData.estimatedLoad}
-                        onChange={(e) => setFormData({ ...formData, estimatedLoad: e.target.value })}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
-                      >
-                        <option>Basic (Lights, TV, Fans, Fridge - 2.5kVA - 3.5kVA)</option>
-                        <option>Medium (1-2 ACs, Fridge, TV, Lights - 5kVA - 7.5kVA)</option>
-                        <option>High (3+ ACs, Deep Freezers, Full House - 10kVA - 15kVA)</option>
-                        <option>Heavy Commercial / Industrial (20kVA+)</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-end">
-                    <button
-                      type="button"
-                      onClick={() => setBookingStep(2)}
-                      className="flex items-center space-x-2 bg-gradient-to-r from-amber-400 to-amber-500 text-black font-bold px-6 py-3.5 rounded-xl hover:brightness-110 transition shadow-lg shadow-amber-500/20"
-                    >
-                      <span>Next: Contact & Location</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* STEP 2: CONTACT & LOCATION FORM (EMAIL OPTIONAL) */}
-              {bookingStep === 2 && (
-                <form onSubmit={handleCustomerSubmit} className="bg-[#0e1424] border border-slate-800 rounded-3xl p-6 lg:p-10 shadow-2xl max-w-4xl mx-auto">
-                  <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-                    <MapPin className="text-amber-400 w-5 h-5" /> Site Address & Contact Information
-                  </h3>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-2">Full Name *</label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="e.g. Chief Emeka Okafor"
-                        value={formData.customerName}
-                        onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-2">Phone Number *</label>
-                      <input
-                        type="tel"
-                        required
-                        placeholder="08031234567"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
-                      />
-                    </div>
-
-                    <div>
-                      <div className="flex justify-between items-center mb-2">
-                        <label className="block text-xs font-semibold text-slate-300">Email Address</label>
-                        <span className="text-[10px] font-bold text-slate-400 bg-slate-800 px-2 py-0.5 rounded">Optional</span>
-                      </div>
-                      <input
-                        type="email"
-                        maxLength={254}
-                        autoComplete="email"
-                        placeholder="e.g. name@domain.com (Leave empty if none)"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-2">Preferred Site Visit Date *</label>
-                      <input
-                        type="date"
-                        required
-                        min={getTodayLocalDate()}
-                        value={formData.preferredDate}
-                        onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="mb-6">
-                    <label className="block text-xs font-semibold text-slate-300 mb-2">Full Address in Abuja / Environs *</label>
-                    <input
-                      type="text"
-                      required
-                      maxLength={240}
-                      placeholder="Plot number, Street name, District (e.g. Maitama, Gwarinpa, Asokoro, Wuse)"
-                      value={formData.address}
-                      onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-2">Preferred Time Window</label>
-                      <select
-                        value={formData.preferredTime}
-                        onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
-                      >
-                        <option>Morning (9:00 AM - 12:00 PM)</option>
-                        <option>Afternoon (1:00 PM - 4:00 PM)</option>
-                        <option>Evening (4:00 PM - 6:00 PM)</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-2">Technical Equipment Notes (Optional)</label>
-                      <input
-                        type="text"
-                        maxLength={500}
-                        placeholder="e.g. Need lithium battery upgrade, south-facing roof"
-                        value={formData.notes}
-                        onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-4 border-t border-slate-800">
-                    <button
-                      type="button"
-                      onClick={() => setBookingStep(1)}
-                      className="px-5 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 text-sm font-medium"
-                    >
-                      Back
-                    </button>
-
-                    <button
-                      type="submit"
-                      disabled={bookingSubmitting}
-                      className="flex items-center space-x-2 bg-gradient-to-r from-amber-400 to-amber-500 text-black font-bold px-6 py-3.5 rounded-xl hover:brightness-110 transition shadow-lg shadow-amber-500/20 disabled:opacity-60 disabled:cursor-not-allowed"
-                    >
-                      <CheckCircle2 className="w-5 h-5 text-black" />
-                      <span>{bookingSubmitting ? 'Submitting…' : 'Submit & Request Site Survey'}</span>
-                    </button>
-                  </div>
-                </form>
-              )}
-
-              {/* STEP 3: CONFIRMATION DISPLAY */}
-              {bookingStep === 3 && lastSubmittedBooking && (
-                <div className="bg-[#0e1424] border border-amber-400/40 rounded-3xl p-6 lg:p-10 shadow-2xl text-center max-w-2xl mx-auto">
-                  <div className="w-16 h-16 bg-amber-400/20 border border-amber-400 rounded-full flex items-center justify-center mx-auto mb-4 text-amber-400">
-                    <CheckCircle2 className="w-10 h-10" />
-                  </div>
-
-                  <h3 className="text-2xl md:text-3xl font-black text-white mb-2">
-                    Booking Request Received
-                  </h3>
-                  <p className="text-slate-400 text-sm mb-6">
-                    Thank you, <strong className="text-white">{lastSubmittedBooking.customerName}</strong>. Your request has been received. Our team will review it and contact you to confirm the appointment. The requested date is not confirmed until we contact you.
-                  </p>
-
-                  <div className="inline-block bg-slate-900 border border-slate-700 px-6 py-3 rounded-xl mb-8">
-                    <span className="text-xs uppercase tracking-wider text-slate-400 block mb-1">Booking Reference ID</span>
-                    <span className="text-2xl font-black text-amber-400 tracking-widest">{lastSubmittedBooking.id}</span>
-                  </div>
-
-                  <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-6 text-left mb-8 space-y-3 text-sm">
-                    <div className="flex justify-between border-b border-slate-800 pb-2">
-                      <span className="text-slate-400">Selected Service:</span>
-                      <span className="font-semibold text-white">{lastSubmittedBooking.serviceType}</span>
-                    </div>
-                    <div className="flex justify-between border-b border-slate-800 pb-2">
-                      <span className="text-slate-400">Scheduled Date & Time:</span>
-                      <span className="font-semibold text-white">{lastSubmittedBooking.preferredDate} ({lastSubmittedBooking.preferredTime})</span>
-                    </div>
-                    <div className="flex justify-between border-b border-slate-800 pb-2">
-                      <span className="text-slate-400">Site Location:</span>
-                      <span className="font-semibold text-white text-right max-w-[240px]">{lastSubmittedBooking.address}</span>
-                    </div>
-                    <div className="flex justify-between border-b border-slate-800 pb-2">
-                      <span className="text-slate-400">Email Address:</span>
-                      <span className="font-semibold text-white">{lastSubmittedBooking.email || "Not Provided (Optional)"}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-400">Current Status:</span>
-                      <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">
-                        <Clock className="w-3 h-3" />
-                        <span>{lastSubmittedBooking.status}</span>
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <button
-                      onClick={handleResetCustomerForm}
-                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-800 border border-slate-700 hover:bg-slate-700 text-white font-medium text-sm transition"
-                    >
-                      Submit Another Booking
-                    </button>
-
-                  </div>
-                </div>
-              )}
-            </section>
-
             {/* CONTACT US SECTION */}
              <section id="work" className="space-y-8">
               <div className="text-center max-w-2xl mx-auto"><span className="text-xs font-bold tracking-widest uppercase text-amber-400">Our Capabilities</span><h2 className="text-3xl lg:text-4xl font-black text-white mt-3">Power Solutions We Deliver</h2><p className="text-sm text-slate-400 mt-2">Explore the types of electrical and energy work we can help plan and deliver. Images are illustrative.</p></div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {SERVICE_OPTIONS.map(service => <article key={service.id} className="overflow-hidden rounded-2xl border border-slate-800 bg-[#0e1424]"><img src={service.image} alt={service.title} loading="lazy" decoding="async" className="h-40 w-full object-cover" /><div className="p-4 space-y-2"><h3 className="font-bold text-white">{service.title}</h3><p className="text-xs leading-relaxed text-slate-400">{service.desc}</p><button type="button" onClick={() => { setFormData(prev => ({ ...prev, serviceType: service.title })); scrollToSection('services'); }} className="inline-flex items-center gap-2 pt-2 text-xs font-bold text-amber-400">Book this service <ArrowRight className="w-3 h-3" /></button></div></article>)}
+                {SERVICE_OPTIONS.map(service => <article key={service.id} className="overflow-hidden rounded-2xl border border-slate-800 bg-[#0e1424]"><img src={service.image} alt={service.title} loading="lazy" decoding="async" className="h-40 w-full object-cover" /><div className="p-4 space-y-2"><h3 className="font-bold text-white">{service.title}</h3><p className="text-xs leading-relaxed text-slate-400">{service.desc}</p><button type="button" onClick={() => { setFormData(prev => ({ ...prev, serviceType: service.title })); openBookingPage(); }} className="inline-flex items-center gap-2 pt-2 text-xs font-bold text-amber-400">Book this service <ArrowRight className="w-3 h-3" /></button></div></article>)}
               </div>
             </section>
 
             <section id="faq" className="space-y-6">
-              <div className="text-center max-w-2xl mx-auto"><span className="text-xs font-bold tracking-widest uppercase text-amber-400">Helpful Information</span><h2 className="text-3xl lg:text-4xl font-black text-white mt-3">Frequently Asked Questions</h2><p className="text-sm text-slate-400 mt-2">A few answers before you book a site visit.</p></div>
+              <div className="text-center max-w-2xl mx-auto"><span className="text-xs font-bold tracking-widest uppercase text-amber-400">Helpful Information</span><h2 className="text-3xl lg:text-4xl font-black text-white mt-3">Frequently Asked Questions</h2><p className="text-sm text-slate-400 mt-2">A few answers before you book a service.</p></div>
               <div className="max-w-4xl mx-auto grid gap-3">
                 {[
                   ['Do you cover locations outside central Abuja?', 'Yes. Lumina Power System serves customers across Abuja and surrounding areas. Share your exact address in the booking form so we can confirm coverage.'],
                   ['Can I book a site survey online?', 'Yes. Choose a service, enter your contact and location details, and submit the booking form. A reference number confirms that your request was received; the visit is not confirmed until our team contacts you.'],
                   ['Can you help size an inverter and battery system?', 'Yes. Use the load calculator for an initial estimate, then book a site survey. Final sizing depends on appliance starting current, usage hours, battery autonomy and site conditions.'],
                   ['Do you install automatic changeover and power automation?', 'Yes. Select Power Automation & Changeover in the service booking options and describe the equipment or setup you need.'],
-                  ['How do I get a quotation?', 'Submit a site survey or service request with your location and project details. We can assess the requirements and discuss a suitable quotation.'],
+                  ['How do I get a quotation?', 'Submit a service request with your location and project details. We can assess the requirements and discuss a suitable quotation.'],
                 ].map(([question, answer]) => <details key={question} className="rounded-xl border border-slate-800 bg-[#0e1424] p-5"><summary className="cursor-pointer list-none font-bold text-white flex items-center justify-between gap-4">{question}<span className="text-amber-400 text-xl">+</span></summary><p className="pt-3 text-sm leading-relaxed text-slate-400">{answer}</p></details>)}
               </div>
             </section>
@@ -1223,6 +1278,7 @@ export default function App() {
             </section>
 
           </div>
+          )
         ) : (
           /* ========================================================= */
           /*            PASSWORD-PROTECTED ADMIN PORTAL                */
