@@ -1,4 +1,4 @@
-import { bodyOf, isAdmin, json, lagosToday, listRecords, safeText, unauthorized, validPhone, withinRateLimit, writeRecord } from '../_shared';
+import { bodyOf, isAdmin, json, lagosToday, listRecords, safeText, unauthorized, validPhone, withinRateLimit, writeRecord } from './_shared';
 
 type BookingRecord = { id: string; createdAt: string; [key: string]: unknown };
 
