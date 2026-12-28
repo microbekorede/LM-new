@@ -2,7 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/book-service",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/book-service/",
       "destination": "/index.html"
     }
   ]
