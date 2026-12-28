@@ -29,7 +29,7 @@ export async function listRecords<T>(prefix: string): Promise<T[]> {
   do {
     const page = await list({ prefix, limit: 1000, ...(cursor ? { cursor } : {}) });
     const values = await Promise.all(page.blobs.map(blob => readRecord<T>(blob.pathname)));
-    records.push(...values.filter((value): value is T => value !== null));
+    for (const value of values) { if (value !== null) records.push(value as T); }
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);
   return records;
