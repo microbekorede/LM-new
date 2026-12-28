@@ -402,8 +402,9 @@ export default function App() {
 
   const scrollToSection = (id: string) => {
     setActiveTab('customer');
+    setCustomerPage('home');
     setMobileMenuOpen(false);
-    window.requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
   };
 
   return (
@@ -414,7 +415,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           
           {/* Logo */}
-          <button type="button" aria-label="Lumina Power System home" className="flex items-center space-x-3.5 text-left" onClick={() => scrollToSection('hero')}>
+          <button type="button" aria-label="Lumina Power System home" className="flex items-center space-x-3.5 text-left" onClick={returnToHomePage}>
             <div className="relative group">
               <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 p-0.5 shadow-lg shadow-amber-500/20">
                 <div className="w-full h-full bg-[#080b12] rounded-[10px] flex items-center justify-center">
@@ -449,7 +450,7 @@ export default function App() {
           <div className="flex items-center space-x-3">
             <div className="hidden sm:flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800">
               <button
-                onClick={() => setActiveTab('customer')}
+                onClick={() => { setActiveTab('customer'); setCustomerPage('home'); }}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
                   activeTab === 'customer' ? 'bg-amber-400 text-black shadow' : 'text-slate-400 hover:text-white'
                 }`}
@@ -1187,8 +1188,8 @@ export default function App() {
               <div className="max-w-4xl mx-auto grid gap-3">
                 {[
                   ['Do you cover locations outside central Abuja?', 'Yes. Lumina Power System serves customers across Abuja and surrounding areas. Share your exact address in the booking form so we can confirm coverage.'],
-                  ['Can I book a site survey online?', 'Yes. Choose a service, enter your contact and location details, and submit the booking form. A reference number confirms that your request was received; the visit is not confirmed until our team contacts you.'],
-                  ['Can you help size an inverter and battery system?', 'Yes. Use the load calculator for an initial estimate, then book a site survey. Final sizing depends on appliance starting current, usage hours, battery autonomy and site conditions.'],
+                  ['Can I book a service online?', 'Yes. Choose a service, enter your contact and location details, and submit the booking form. A reference number confirms that your request was received; the visit is not confirmed until our team contacts you.'],
+                  ['Can you help size an inverter and battery system?', 'Yes. Use the load calculator for an initial estimate, then book a service. Final sizing depends on appliance starting current, usage hours, battery autonomy and site conditions.'],
                   ['Do you install automatic changeover and power automation?', 'Yes. Select Power Automation & Changeover in the service booking options and describe the equipment or setup you need.'],
                   ['How do I get a quotation?', 'Submit a service request with your location and project details. We can assess the requirements and discuss a suitable quotation.'],
                 ].map(([question, answer]) => <details key={question} className="rounded-xl border border-slate-800 bg-[#0e1424] p-5"><summary className="cursor-pointer list-none font-bold text-white flex items-center justify-between gap-4">{question}<span className="text-amber-400 text-xl">+</span></summary><p className="pt-3 text-sm leading-relaxed text-slate-400">{answer}</p></details>)}
