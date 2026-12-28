@@ -1,21 +1,25 @@
 # Lumina Power System website
 
-This is the complete Vite + React + TypeScript project for the Lumina website. The selected source is the uploaded `lumina_power_system_web_admin_portal (2).tsx`; it is saved as `src/App.tsx` and wrapped in a Vite entry point so Netlify can build it.
+This is the Vite + React + TypeScript website for Lumina Power System, deployed on Vercel.
 
-## Netlify build settings
+## Vercel deployment
+- Framework: Vite
 - Build command: `npm run build`
-- Publish directory: `dist`
-- Functions directory: `netlify/functions` (configured in `netlify.toml`)
+- Output directory: `dist`
+- API functions: `api/`
+- Routing: `vercel.json`
 
-## Required Netlify environment variables
-In Site configuration → Environment variables, add:
-- `ADMIN_PASSWORD`: a new private admin password. Do not use a password already shared in chat or commit it to GitHub.
-- `SESSION_SECRET`: a random secret of at least 32 characters.
+## Required Vercel setup
+1. Create a **Private Vercel Blob** store from the project's Storage tab.
+2. Connect the Blob store to this project for Production and Preview.
+3. Add `ADMIN_PASSWORD` and `SESSION_SECRET` in Project Settings → Environment Variables.
+4. Add `RESEND_API_KEY`, `BOOKING_NOTIFICATION_EMAIL` and `BOOKING_EMAIL_FROM` to enable booking email alerts.
+5. Redeploy after changing storage or environment variables.
 
-Netlify Blobs stores booking requests and contact enquiries. Netlify enables Blobs for deployed sites; no database credentials are placed in the browser.
+The private Blob store holds booking requests, contact enquiries, click activity and request-rate records. Never expose storage tokens or API secrets in browser code or GitHub.
 
 ## Local preview
 Run `npm install`, then `npm run dev`. To test the production build, run `npm run build`.
 
-## Important
-Bookings and contact enquiries are stored in Netlify Blobs. Email/SMS notifications are not configured. Keep the GitHub repository private because it contains the source code. Never commit `.env` or real secrets.
+## Data migration
+The new Vercel Blob store does not automatically contain records from the previous Netlify Blobs store. Export and import any historic bookings or enquiries you still need before closing the old service.
