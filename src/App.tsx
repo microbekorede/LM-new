@@ -106,7 +106,7 @@ function SmartHomeDiagram() {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'customer' | 'admin'>('customer');
-  const [customerPage, setCustomerPage] = useState<'home' | 'booking'>('home');
+  const [customerPage, setCustomerPage] = useState<'home' | 'booking'>(() => window.location.pathname === '/book-service' ? 'booking' : 'home');
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
   const [adminPasswordInput, setAdminPasswordInput] = useState('');
   const [passwordError, setPasswordError] = useState('');
@@ -178,6 +178,12 @@ export default function App() {
   }, [activeTab]);
 
 
+
+  useEffect(() => {
+    const syncCustomerPage = () => setCustomerPage(window.location.pathname === '/book-service' ? 'booking' : 'home');
+    window.addEventListener('popstate', syncCustomerPage);
+    return () => window.removeEventListener('popstate', syncCustomerPage);
+  }, []);
 
   const loadAdminClicks = useCallback(async () => {
     setClicksLoading(true);
@@ -392,17 +398,20 @@ export default function App() {
     setCustomerPage('booking');
     setMobileMenuOpen(false);
     setBookingStep(1);
+    if (window.location.pathname !== '/book-service') window.history.pushState({}, '', '/book-service');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const returnToHomePage = () => {
     setCustomerPage('home');
+    if (window.location.pathname === '/book-service') window.history.pushState({}, '', '/');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const scrollToSection = (id: string) => {
     setActiveTab('customer');
     setCustomerPage('home');
+    if (window.location.pathname === '/book-service') window.history.pushState({}, '', '/');
     setMobileMenuOpen(false);
     window.requestAnimationFrame(() => window.requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
   };
