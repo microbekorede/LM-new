@@ -1,25 +1,41 @@
-# Lumina Power System — deployment notes
+# Lumina Power System — Vercel deployment
 
-## Optional booking email alerts
+## Required Vercel setup
 
-The booking form saves each request to Netlify Blobs first. Email alerts are optional and will not cause a booking to fail if the mail provider is unavailable.
+1. Open the Lumina project in Vercel.
+2. Open **Storage** → **Create Database/Storage** → **Blob**.
+3. Choose **Private** access and create the store.
+4. Connect the Blob store to this Vercel project for Production and Preview. Vercel should add the Blob connection environment variables automatically.
+5. Redeploy after connecting storage.
 
-To receive an email whenever a customer submits a booking:
+The backend uses private Vercel Blob storage for bookings, contact messages, click activity and rate-limit records. Do not make this store public.
 
-1. Create or sign in to a Resend account and verify a sending domain/address.
-2. In Netlify, open the Lumina site, then go to **Site configuration → Environment variables**.
-3. Add these variables:
+## Required environment variables
+
+In Vercel, open **Settings → Environment Variables** and add these for Production (and Preview if you test there):
 
 | Variable | Value |
 |---|---|
+| `ADMIN_PASSWORD` | A strong, unique password for the admin portal |
+| `SESSION_SECRET` | A random secret of at least 32 characters |
 | `RESEND_API_KEY` | Your private Resend API key |
-| `BOOKING_NOTIFICATION_EMAIL` | The inbox that should receive new booking alerts |
-| `BOOKING_EMAIL_FROM` | A sender address verified in Resend, e.g. `Lumina Power <bookings@your-verified-domain.com>` |
+| `BOOKING_NOTIFICATION_EMAIL` | `microbekorede@gmail.com` |
+| `BOOKING_EMAIL_FROM` | A sender address verified in Resend |
 
-4. Save the variables and trigger a new deploy so the Functions receive them.
+Vercel Blob connection variables (such as `BLOB_STORE_ID` and `VERCEL_OIDC_TOKEN`) are managed by Vercel when the store is connected. Never put secrets in frontend code, GitHub, or a public message.
 
-Never put the Resend API key in website code, GitHub, or a public message.
+## Data migration note
 
-## Request protection
+The new Vercel Blob store starts empty. Existing records in the former Netlify Blobs store are not copied automatically. Keep the old Netlify site and its data available until any records you need have been exported and imported.
 
-The booking, contact and click-tracking endpoints have server-side per-IP request limits. The rate-limit store records a one-way hash of the network address, not the raw address.
+## API endpoints
+
+- `/api/admin/session` — admin login/session
+- `/api/bookings` — create and list bookings
+- `/api/bookings/:id` — update a booking
+- `/api/contact` — submit and list customer enquiries
+- `/api/track-click` — record and list website click activity
+
+## Email notifications
+
+Booking emails are sent through Resend. Email failure does not cancel a booking that has already been saved.
