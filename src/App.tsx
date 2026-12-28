@@ -403,6 +403,7 @@ export default function App() {
   };
 
   const returnToHomePage = () => {
+    setActiveTab('customer');
     setCustomerPage('home');
     if (window.location.pathname === '/book-service') window.history.pushState({}, '', '/');
     window.scrollTo({ top: 0, behavior: 'smooth' });
