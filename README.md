@@ -1,25 +1,25 @@
 # Lumina Power System website
 
-This is the Vite + React + TypeScript website for Lumina Power System, deployed on Vercel.
+This is the Vite + React + TypeScript website for Lumina Power System, configured for Netlify.
 
-## Vercel deployment
-- Framework: Vite
+## Netlify deployment
 - Build command: `npm run build`
-- Output directory: `dist`
-- API functions: `api/`
-- Routing: `vercel.json`
+- Publish directory: `dist`
+- Functions directory: `netlify/functions`
+- Routing and API redirects: `netlify.toml`
 
-## Required Vercel setup
-1. Create a **Private Vercel Blob** store from the project's Storage tab.
-2. Connect the Blob store to this project for Production and Preview.
-3. Add `ADMIN_PASSWORD` and `SESSION_SECRET` in Project Settings → Environment Variables.
-4. Add `RESEND_API_KEY`, `BOOKING_NOTIFICATION_EMAIL` and `BOOKING_EMAIL_FROM` to enable booking email alerts.
-5. Redeploy after changing storage or environment variables.
+Connect this GitHub repository to Netlify. The repository's `netlify.toml` already contains the build and routing configuration.
 
-The private Blob store holds booking requests, contact enquiries, click activity and request-rate records. Never expose storage tokens or API secrets in browser code or GitHub.
+## Required Netlify environment variables
+1. Add `ADMIN_PASSWORD` with a strong admin password.
+2. Add `SESSION_SECRET` with a random secret of at least 32 characters.
+3. Trigger a new deploy after saving the variables.
+
+Optional booking email notifications use `RESEND_API_KEY`, `BOOKING_NOTIFICATION_EMAIL` and `BOOKING_EMAIL_FROM`. They are not required for the admin portal.
+
+Netlify Blobs stores new booking requests, contact enquiries and website click activity. Previous records do not need to be migrated.
 
 ## Local preview
 Run `npm install`, then `npm run dev`. To test the production build, run `npm run build`.
 
-## Data migration
-The new Vercel Blob store does not automatically contain records from the previous Netlify Blobs store. Export and import any historic bookings or enquiries you still need before closing the old service.
+Never expose passwords, session secrets, or API keys in browser code or GitHub.
